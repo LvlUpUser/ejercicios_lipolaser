@@ -1,0 +1,251 @@
+import React, { useState } from 'react';
+import { 
+  Dumbbell, 
+  Timer, 
+  ChevronRight, 
+  Youtube, 
+  Info, 
+  Heart, 
+  Wind, 
+  Flame, 
+  Droplets, 
+  Mountain,
+  ArrowRight,
+  CheckCircle2
+} from 'lucide-react';
+
+const App = () => {
+  const [activeSection, setActiveSection] = useState('all');
+
+  // Colores de marca 4 Elements
+  const colors = {
+    primary: '#418b89', // Verde profundo
+    secondary: '#89b5b5', // Verde suave
+    accent: '#a68177', // Arena rosada
+    dark: '#412814', // Marrón oscuro (textos)
+    light: '#ece6dd', // Beige claro
+    white: '#ffffff'
+  };
+
+  const sections = [
+    {
+      id: 'activacion',
+      title: '1. ACTIVACIÓN SUAVE',
+      time: '3 MIN',
+      description: 'Preparamos las articulaciones sin impacto ni tensión excesiva.',
+      exercises: [
+        {
+          name: 'Movilidad de hombros',
+          detail: 'Círculos amplios hacia delante y atrás. 30s cada dirección.',
+          video: 'https://www.youtube.com/results?search_query=movilidad+hombros+articular',
+          icon: <Wind className="w-6 h-6" />
+        },
+        {
+          name: 'Apertura y cierre de brazos',
+          detail: 'Brazos en cruz, movimiento lento y controlado. 1 minuto.',
+          video: 'https://www.youtube.com/results?search_query=apertura+brazos+sin+peso',
+          icon: <Wind className="w-6 h-6" />
+        },
+        {
+          name: 'Flexión y extensión de codos',
+          detail: 'Sin peso. Activación suave del brazo completo. 1 minuto.',
+          video: 'https://www.youtube.com/results?search_query=flexion+extension+codos+suave',
+          icon: <Wind className="w-6 h-6" />
+        }
+      ]
+    },
+    {
+      id: 'principales',
+      title: '2. EJERCICIOS PRINCIPALES',
+      time: '10 MIN',
+      description: 'Tonificamos y definimos con peso ligero (1-2kg).',
+      exercises: [
+        {
+          name: 'Curl de bíceps',
+          detail: '3 series de 12 rep. Codos pegados. Subir en 2s, bajar en 3s.',
+          video: 'https://www.youtube.com/results?search_query=tecnica+curl+biceps+mancuernas',
+          icon: <Flame className="w-6 h-6" />
+        },
+        {
+          name: 'Extensión de tríceps',
+          detail: '3 series de 12 rep. Movimiento corto hacia atrás. No bloquear codo.',
+          video: 'https://www.youtube.com/results?search_query=extension+triceps+patada+mancuerna',
+          icon: <Flame className="w-6 h-6" />
+        },
+        {
+          name: 'Elevaciones laterales',
+          detail: '2 series de 10-12 rep. Altura máxima: el hombro. Peso ligero.',
+          video: 'https://www.youtube.com/results?search_query=elevaciones+laterales+hombro+tecnica',
+          icon: <Flame className="w-6 h-6" />
+        }
+      ]
+    },
+    {
+      id: 'isometricos',
+      title: '3. ISOMÉTRICOS DE DEFINICIÓN',
+      time: '2 MIN',
+      description: 'Tensión estática para potenciar el resultado quirúrgico.',
+      exercises: [
+        {
+          name: 'Bíceps en tensión',
+          detail: 'Mantener brazo a 90°. 20-30 seg. Repetir 2 veces.',
+          video: 'https://www.youtube.com/results?search_query=isometria+biceps',
+          icon: <Mountain className="w-6 h-6" />
+        },
+        {
+          name: 'Tríceps en extensión',
+          detail: 'Brazo estirado hacia atrás. 20-30 seg. Repetir 2 veces.',
+          video: 'https://www.youtube.com/results?search_query=isometria+triceps',
+          icon: <Mountain className="w-6 h-6" />
+        }
+      ]
+    }
+  ];
+
+  return (
+    <div className="min-h-screen font-sans" style={{ backgroundColor: colors.light, color: colors.dark }}>
+      {/* Header Estilo 4 Elements */}
+      <header className="bg-white shadow-sm border-b" style={{ borderColor: colors.secondary }}>
+        <div className="max-w-4xl mx-auto p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="text-center md:text-left">
+            <h1 className="text-3xl font-light tracking-widest uppercase mb-1" style={{ color: colors.primary }}>
+              4ELEMENTS
+            </h1>
+            <p className="text-xs tracking-[0.2em] font-medium" style={{ color: colors.accent }}>
+              WELLNESS MEDICAL CENTER
+            </p>
+          </div>
+          <div className="text-right">
+            <h2 className="text-lg font-semibold uppercase">Plan Post-Lipoláser</h2>
+            <p className="text-sm opacity-70">Brazo & Tightening - 15 min diarios</p>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-4xl mx-auto p-6 space-y-8">
+        
+        {/* Intro Cards */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="bg-white p-5 rounded-2xl shadow-sm border-l-4" style={{ borderColor: colors.primary }}>
+            <div className="flex items-center gap-3 mb-2">
+              <CheckCircle2 className="w-5 h-5" style={{ color: colors.primary }} />
+              <h3 className="font-bold">Objetivos</h3>
+            </div>
+            <ul className="text-sm space-y-1 opacity-90">
+              <li>• Mejorar el tono y firmeza muscular.</li>
+              <li>• Definir zona posterior del brazo.</li>
+              <li>• Potenciar el resultado quirúrgico.</li>
+            </ul>
+          </div>
+          
+          <div className="bg-white p-5 rounded-2xl shadow-sm border-l-4" style={{ borderColor: colors.accent }}>
+            <div className="flex items-center gap-3 mb-2">
+              <Info className="w-5 h-5" style={{ color: colors.accent }} />
+              <h3 className="font-bold">Reglas de Oro</h3>
+            </div>
+            <ul className="text-sm space-y-1 opacity-90">
+              <li>• Movimientos lentos y conscientes.</li>
+              <li>• Sin dolor. Escucha a tu cuerpo.</li>
+              <li>• Peso ligero: 1-2 kg o gomas suaves.</li>
+            </ul>
+          </div>
+        </section>
+
+        {/* Exercises Loop */}
+        <div className="space-y-10">
+          {sections.map((section) => (
+            <div key={section.id} className="relative">
+              <div className="flex items-center gap-4 mb-6">
+                <div 
+                  className="w-10 h-10 rounded-full flex items-center justify-center text-white"
+                  style={{ backgroundColor: colors.primary }}
+                >
+                  <Timer className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold tracking-tight" style={{ color: colors.primary }}>{section.title}</h2>
+                  <p className="text-sm opacity-60 font-medium tracking-wide">DURACIÓN: {section.time}</p>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-1 gap-4">
+                {section.exercises.map((ex, idx) => (
+                  <div 
+                    key={idx} 
+                    className="group bg-white rounded-2xl p-6 transition-all hover:shadow-md border border-transparent hover:border-gray-200"
+                  >
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                      <div className="flex items-start gap-4">
+                        <div 
+                          className="mt-1 p-3 rounded-xl bg-opacity-10 transition-colors group-hover:bg-opacity-20"
+                          style={{ backgroundColor: colors.secondary, color: colors.primary }}
+                        >
+                          {ex.icon}
+                        </div>
+                        <div>
+                          <h4 className="text-lg font-bold mb-1">{ex.name}</h4>
+                          <p className="text-sm text-gray-600 leading-relaxed max-w-md">
+                            {ex.detail}
+                          </p>
+                        </div>
+                      </div>
+                      
+                      <a 
+                        href={ex.video} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold transition-all hover:scale-105"
+                        style={{ backgroundColor: colors.light, color: colors.primary }}
+                      >
+                        <Youtube className="w-4 h-4 text-red-500" />
+                        Ver Vídeo Tutorial
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Footer / Call to action */}
+        <footer className="bg-white rounded-3xl p-8 text-center space-y-4 border border-gray-100 shadow-sm">
+          <Heart className="w-8 h-8 mx-auto" style={{ color: colors.accent }} />
+          <p className="text-lg font-light leading-relaxed max-w-xl mx-auto">
+            "La constancia diaria es la clave para fijar el tejido y maximizar tu inversión en bienestar."
+          </p>
+          <div className="pt-4 flex flex-col sm:flex-row justify-center gap-4">
+            <button 
+              className="px-8 py-3 rounded-full text-white font-medium transition-all shadow-lg hover:shadow-xl active:scale-95"
+              style={{ backgroundColor: colors.primary }}
+              onClick={() => window.print()}
+            >
+              Imprimir mi Guía
+            </button>
+            <a 
+              href="https://wa.me/34674201432"
+              className="px-8 py-3 rounded-full border-2 font-medium transition-all hover:bg-gray-50 flex items-center justify-center gap-2"
+              style={{ borderColor: colors.primary, color: colors.primary }}
+            >
+              Consultar con mi especialista
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+          <p className="text-xs opacity-40 pt-6">
+            © 2025 Centro Médico 4 Elements · L'Escala, Girona
+          </p>
+        </footer>
+      </main>
+
+      {/* Floating Elements Symbols (Stylized) */}
+      <div className="fixed bottom-6 left-6 hidden lg:flex flex-col gap-4 opacity-30">
+        <Droplets className="w-5 h-5" style={{ color: colors.primary }} />
+        <Flame className="w-5 h-5" style={{ color: colors.primary }} />
+        <Wind className="w-5 h-5" style={{ color: colors.primary }} />
+        <Mountain className="w-5 h-5" style={{ color: colors.primary }} />
+      </div>
+    </div>
+  );
+};
+
+export default App;
